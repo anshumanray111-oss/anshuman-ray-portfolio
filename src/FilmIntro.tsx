@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { FontLoader } from 'three/addons/loaders/FontLoader.js'
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { asset } from './asset'
 import './film.css'
 export default function FilmIntro({onFinish}:{onFinish:()=>void}){
  const host=useRef<HTMLDivElement>(null),progress=useRef(0),[time,setTime]=useState(0),[ready,setReady]=useState(false),[failed,setFailed]=useState(false)
@@ -12,9 +13,9 @@ export default function FilmIntro({onFinish}:{onFinish:()=>void}){
   let stopped=false,frame=0,renderer:THREE.WebGLRenderer|undefined,env:THREE.WebGLRenderTarget|undefined
   const objects:THREE.Object3D[]=[];let resize=()=>{}
   const init=async()=>{try{
-   const font=await new FontLoader().loadAsync('/cinematic/logo-font.json')
-   const textures=await Promise.all(['/media/road-safety.png','/media/openaws.png','/media/image-enhancer.png','/cinematic/github-profile.png'].map(url=>new THREE.TextureLoader().loadAsync(url)))
-   const comic=new Image();comic.src='/cinematic/comic-sheet.png';await comic.decode()
+   const font=await new FontLoader().loadAsync(asset('cinematic/logo-font.json'))
+   const textures=await Promise.all(['media/road-safety.png','media/openaws.png','media/image-enhancer.png','cinematic/github-profile.png'].map(url=>new THREE.TextureLoader().loadAsync(asset(url))))
+   const comic=new Image();comic.src=asset('cinematic/comic-sheet.png');await comic.decode()
    if(stopped){textures.forEach(t=>t.dispose());return}
    renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;host.current?.appendChild(renderer.domElement)
    const scene=new THREE.Scene();scene.background=new THREE.Color('#180209');scene.fog=new THREE.Fog('#20030a',22,65)
@@ -98,7 +99,7 @@ export default function FilmIntro({onFinish}:{onFinish:()=>void}){
  const cell=shots[index],zoom=time>8?1+Math.pow(Math.min(1,(time-8)/2.5),2)*6:1.06+(time%1.25)*.045
  return <div className={'film-intro'+(time>17?' film-exit':'')} role="dialog" aria-modal="true" aria-label="Cinematic portfolio introduction">
  <div ref={host} className="film-canvas"/>
- {time<8.8&&<div className="comic-frame" style={{opacity:time>8.2?(8.8-time)/.6:1,transform:`scale(${zoom})`,transformOrigin:index===6?'76% 19%':'50% 50%'}}>{shots.map((n,i)=><div key={i} className="comic-shot" style={{backgroundPosition:`${n%3*50}% ${Math.floor(n/3)*100}%`,opacity:i===index?1:0}}/>)}</div>}
+ {time<8.8&&<div className="comic-frame" style={{opacity:time>8.2?(8.8-time)/.6:1,transform:`scale(${zoom})`,transformOrigin:index===6?'76% 19%':'50% 50%'}}>{shots.map((n,i)=><div key={i} className="comic-shot" style={{backgroundImage:`url(${asset('cinematic/comic-sheet.png')})`,backgroundPosition:`${n%3*50}% ${Math.floor(n/3)*100}%`,opacity:i===index?1:0}}/>)}</div>}
  {time<7.5&&ready&&<strong className="comic-word" key={index}>{['FOCUS','CLACK!','THUD!','ZAP!','SHIP!',''][index]}</strong>}
  {!ready&&<p className="film-status">{failed?'The intro could not load. Your portfolio is ready below.':'SETTING THE SCENE…'}</p>}
  <div className="film-bars"/><button className="skip-film" autoFocus onClick={()=>done.current()}>Skip intro ↗</button><div className="film-progress" style={{transform:`scaleX(${time/19})`}}/>

@@ -1,5 +1,6 @@
 import type { Section } from './sections'
 import styles from './layout.module.css'
+import { asset } from './asset'
 
 const github = 'https://github.com/anshumanray111-oss'
 
@@ -31,7 +32,7 @@ export function SectionContent({ section }: { section: Section }) {
     orbital: <>
       <article className={styles.contentSection}>
         <h2>Bengaluru Road Safety Intelligence</h2>
-        <a href="/media/road-safety.png" target="_blank" rel="noreferrer"><img className={styles.projectImage} src="/media/road-safety.png" width="1302" height="727" alt="Actual Bengaluru Road Safety Overview Power BI report showing annual accident cases and zone comparisons." loading="lazy"/></a>
+        <a href={asset('media/road-safety.png')} target="_blank" rel="noreferrer"><img className={styles.projectImage} src={asset('media/road-safety.png')} width="1302" height="727" alt="Actual Bengaluru Road Safety Overview Power BI report showing annual accident cases and zone comparisons." loading="lazy"/></a>
         <p className={styles.imageCaption}>POWER BI / ROAD SAFETY OVERVIEW · Open image to inspect the report.</p>
         <p>A data analytics project examining accident cases, fatalities, injuries and geographic patterns across Bengaluru police zones and stations from 2018 to 2022, supporting road safety awareness and urban mobility decisions.</p>
         <p>The analysis includes Python data exploration, SQL comparisons by year, zone and station, an Excel workbook, and a two-page Power BI report covering Road Safety Overview and Fatality Analysis.</p>
@@ -40,7 +41,7 @@ export function SectionContent({ section }: { section: Section }) {
       </article>
       <article className={styles.contentSection}>
         <h2>OpenAWS Study Hub</h2>
-        <a href="/media/openaws.png" target="_blank" rel="noreferrer"><img className={styles.projectImage} src="/media/openaws.png" width="1440" height="900" alt="Actual OpenAWS Study Hub landing page and learning roadmap introduction." loading="lazy"/></a>
+        <a href={asset('media/openaws.png')} target="_blank" rel="noreferrer"><img className={styles.projectImage} src={asset('media/openaws.png')} width="1440" height="900" alt="Actual OpenAWS Study Hub landing page and learning roadmap introduction." loading="lazy"/></a>
         <p className={styles.imageCaption}>OPENAWS / DESKTOP LANDING PAGE</p>
         <p>An AWS and DevOps learning platform that brings a structured roadmap, daily curriculum, study resources and progress tracking together.</p>
         <p>Developed and deployed the learning platform, organized its learning content, and worked on project documentation and automated testing. The platform includes quizzes, personal notes, browser-based progress storage, and JSON backup and restore.</p>
@@ -50,7 +51,7 @@ export function SectionContent({ section }: { section: Section }) {
       </article>
       <article className={styles.contentSection}>
         <h2>AI Image Enhancer</h2>
-        <a href="/media/image-enhancer.png" target="_blank" rel="noreferrer"><img className={styles.projectImage} src="/media/image-enhancer.png" width="1885" height="905" alt="Actual AI Image Enhancer interface with upload area, upscale options and enhancement control." loading="lazy"/></a>
+        <a href={asset('media/image-enhancer.png')} target="_blank" rel="noreferrer"><img className={styles.projectImage} src={asset('media/image-enhancer.png')} width="1885" height="905" alt="Actual AI Image Enhancer interface with upload area, upscale options and enhancement control." loading="lazy"/></a>
         <p className={styles.imageCaption}>IMAGE ENHANCER / UPLOAD &amp; CONFIGURATION</p>
         <p>A browser application for uploading, upscaling and comparing images, maintained in a public GitHub repository.</p>
         <p>The implementation integrates the Picsart Upscale API and provides an offline HTML5 Canvas fallback, a before-and-after comparison slider, and PNG downloads.</p>
@@ -74,7 +75,7 @@ export function SectionContent({ section }: { section: Section }) {
     crystal: <>
       <article className={styles.contentSection}>
         <h2>LIT Certified for Training on Core Java</h2>
-        <div className={styles.certificateArt}><img src="/media/core-java.jpeg" width="951" height="1280" alt="Original LIT certificate awarded to Anshuman Ray for Training on Core Java, dated 30 July 2025." loading="lazy"/></div>
+        <div className={styles.certificateArt}><img src={asset('media/core-java.jpeg')} width="951" height="1280" alt="Original LIT certificate awarded to Anshuman Ray for Training on Core Java, dated 30 July 2025." loading="lazy"/></div>
         <p>Lakshya Institute of Technology (LIT), Bhubaneswar</p>
         <p>Certificate issued <time dateTime="2025-07-30">30 July 2025</time></p>
       </article>

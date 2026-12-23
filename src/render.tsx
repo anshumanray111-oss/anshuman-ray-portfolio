@@ -5,5 +5,7 @@ import { sections } from './sections'
 
 export const paths = ['/', ...sections.map(section => section.path), '/my-universe']
 export function render(path: string) {
-  return { title: pageTitle(path), html: renderToString(<StaticRouter location={path}><App /></StaticRouter>) }
+  const base = import.meta.env.BASE_URL
+  const location = base.replace(/\/$/, '') + path
+  return { title: pageTitle(path), html: renderToString(<StaticRouter basename={base} location={location}><App /></StaticRouter>) }
 }
