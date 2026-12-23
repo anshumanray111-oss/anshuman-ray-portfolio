@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #edf4ff; background: #0b0b13; }
+.portfolio, .universe { min-height: 100vh; padding: 0 clamp(1.25rem, 7vw, 7rem) 4rem; }
+.universe { background: radial-gradient(ellipse at 90% 0%,#30253e88,transparent 45%),#0e1019; color: #f3edfa; }
+header, main { max-width: 66rem; margin: auto; }
+header { display: flex; align-items:center; justify-content: space-between; border-bottom: 1px solid #60514a66; padding: 1.25rem 0; position:relative;z-index:5; }
+header>a:first-child{font-size:13px;letter-spacing:.03em;text-decoration:none;font-weight:600}
+header>a:last-child{font:10px monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #b8a99a66;border-radius:30px;padding:8px 18px;text-decoration:none}
+main { padding-top: clamp(2rem, 8vh, 6rem); }
+h1 { font: 400 clamp(2.6rem, 7vw, 5.8rem)/1.05 system-ui, sans-serif; letter-spacing: -.06em; margin: 0 0 2rem; }
+p { max-width: 46ch; margin-bottom: 2rem; }
+a { color: inherit; text-underline-offset: .3em; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; }
+.links a { display: flex; justify-content: space-between; padding: 1.2rem 0; border-top: 1px solid #647688; text-decoration: none; }
+.links span { color: #9fd7ce; }
+a:hover, a[aria-current="page"] { text-decoration: underline; }
+:focus-visible { outline: 3px solid #a8f4da; outline-offset: 3px; }
+.skip { position: absolute; top: -5rem; background: #101923; padding: .5rem; }
+.skip:focus { top: .25rem; }
+.content { padding: clamp(1.5rem, 4vw, 3rem); border:1px solid #b6b5ba33; background:linear-gradient(120deg,#29323788,#211b2388); border-radius:4px;position:relative;overflow:hidden; }
+.content:before{content:'';position:absolute;top:0;left:0;width:100px;height:2px;background:#f9ab7f}
+.content h2 { font: 500 clamp(1.3rem,3vw,1.8rem)/1.3 system-ui,sans-serif; letter-spacing:-.035em;margin: 0 0 1rem; }
+.content p { max-width: 65ch; margin: 0 0 1rem; color:#c6c6ce;font-size:.95rem; }
+.content > :last-child { margin-bottom: 0; }
+.content li + li { margin-top: .65rem; }
+.homeLink { display: inline-block; margin: 1.5rem 0; }
+.contentSection + .contentSection { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #647688; }
+.skills { display: flex; flex-wrap: wrap; gap: .7rem; padding-left:0;list-style:none; }
+.skills li{border:1px solid #80bec244;background:#15242a;padding:.65rem 1rem;border-radius:3px;font-size:.9rem}
+.skills li + li { margin-top: 0; }
+.credentialId { overflow-wrap: anywhere; }
+.hubMain { max-width: none; padding-top: 0; margin-inline: calc(clamp(1.25rem, 7vw, 7rem) * -1); }
+.portfolio:has(.hubMain){padding-bottom:0}.portfolio:not(:has(.hubMain)){background:radial-gradient(ellipse at 100% 0%,#50292166,transparent 50%),radial-gradient(ellipse at 0% 80%,#25364666,transparent 60%),#0b0b13}
+.sectionMeta{display:flex;justify-content:space-between;gap:16px;align-items:center;color:#b2aaa7;font:10px monospace;letter-spacing:.15em;margin-bottom:35px}.sectionMeta a{text-decoration:none;color:#ebc3a5}.sectionIntro{font-size:1rem;color:#b6b0bd;margin:-.8rem 0 2.5rem;max-width:60ch}
+.sectionFooter{display:flex;justify-content:space-between;align-items:center;margin:2rem 0 3rem;border-bottom:1px solid #89766c44;padding-bottom:2rem;font-size:.85rem}.sectionFooter a{text-decoration:none}.sectionFooter a:last-child{color:#9bdcd8}
+.projectImage{display:block;width:100%;height:auto;border:1px solid #c9d4d333;border-radius:3px;margin:0 0 1.5rem;background:#111720;max-height:500px;object-fit:contain}
+.imageCaption{font:11px/1.5 monospace!important;color:#a9b5bd!important;margin-top:-.6rem!important;margin-bottom:1.8rem!important}
+.timeline{border-left:1px solid #ee996b;padding:0 0 0 25px;margin:15px 0 30px}.timeline strong{display:block;color:#ffbd92;font:500 clamp(2rem,4vw,3rem) system-ui;letter-spacing:-.05em}.timeline span{font:11px monospace;color:#b1bfcc}
+.contactVisual{font:300 clamp(2rem,6vw,4rem)/1.1 system-ui;letter-spacing:-.05em;color:#edccb6;margin:0 0 2rem}.content a{color:#abdfdc}.content li{color:#d2ced5}.content ul{line-height:1.8}
+.identityVisual{float:right;width:34%;aspect-ratio:1;border:1px solid #d2b6a444;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 0 1.5rem 2rem;background:radial-gradient(ellipse at 80% 10%,#b76d4533,transparent 70%),#10151c}.identityVisual>span{font:300 clamp(3rem,9vw,7rem) system-ui;letter-spacing:-.09em;color:#e1c9b8}.identityVisual>span span{font-size:.35em;color:#9aceca;vertical-align:top}.identityVisual small{font:7px monospace;letter-spacing:.06em;color:#aeb5bb;padding:12px}.certificateArt{position:relative;aspect-ratio:1280/951;max-width:720px;overflow:hidden;margin:1.5rem 0 2rem}.certificateArt img{position:absolute;width:74.3%;height:134.6%;left:12.85%;top:-17.3%;transform:rotate(-90deg)}
+@media(max-width:600px){.identityVisual{float:none;width:100%;aspect-ratio:2;margin:0 0 2rem}.identityVisual>span{font-size:5rem}}
+@media(max-width:600px){.sectionMeta{font-size:8px;letter-spacing:.08em}.sectionFooter{gap:20px}.content{padding:1.5rem 1rem}.portfolio,.universe{padding-inline:1.25rem}.hubMain{margin-inline:-1.25rem}header>a:last-child{padding:7px 12px}}
+
+.portfolio:has(.exhibit){isolation:isolate}.exhibit{background:linear-gradient(105deg,#0a1123ee,#0e1628c7);border:1px solid #c2e6ff41;padding:clamp(1.2rem,4vw,4rem);margin-top:clamp(3rem,17vh,12rem);border-radius:12px}.exhibit>*:not(:first-child){animation:exhibit-in .65s ease-out both}@keyframes exhibit-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.exhibit>*{animation:none!important}}
+.portfolio:not(:has(.hubMain)){background:radial-gradient(ellipse at 100% 0%,#700f25,transparent 65%),#1b060c}.portfolio .exhibit{background:linear-gradient(120deg,#300914ee,#180810ee);border-color:#b6908466;margin-top:60px}.portfolio .content{background:#260e16aa}.portfolio .content a{color:#e4b7a3}.portfolio .exhibit h1{font-family:Georgia,serif;letter-spacing:-.04em}.portfolio .skip:focus{z-index:120}

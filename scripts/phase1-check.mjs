@@ -1,0 +1,29 @@
+import fs from 'node:fs/promises'
+const tab=await fetch('http://127.0.0.1:9223/json/new?about:blank',{method:'PUT'}).then(r=>r.json())
+const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}))
+let seq=0;const pending=new Map(),errors=[],results=[]
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description??m.params.exceptionDetails.text)})
+const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))})
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),ev=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.value
+async function until(expression){for(let i=0;i<50;i++){if(await ev(expression))return;await wait(200)}throw Error('Timed out: '+expression)}
+async function go(path='/'){await send('Page.navigate',{url:'http://127.0.0.1:5173'+path});await until(`!!document.querySelector('main h1')`)}
+async function shot(name){const r=await send('Page.captureScreenshot',{format:'png'});await fs.writeFile('qa/phase1/'+name+'.png',Buffer.from(r.data,'base64'));return r.data}
+function check(name,pass,detail){results.push({name,pass,detail});console.log(name,pass?'PASS':'FAIL',detail??'')}
+await fs.mkdir('qa/phase1',{recursive:true});await send('Page.enable');await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await go();await until(`!!document.querySelector('canvas')`);await wait(2500)
+check('Desktop layout',await ev('document.documentElement.scrollWidth<=innerWidth'));const first=await shot('desktop');await wait(600);const second=(await send('Page.captureScreenshot',{format:'png'})).data;check('Animation changes rendered frames',first!==second)
+await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:1200,y:250});await wait(700);await shot('desktop-perspective')
+check('Seven destination links',await ev(`document.querySelectorAll('[aria-label="Professional sections"] a').length===7`));check('No photographs requested by homepage',await ev(`!performance.getEntriesByType('resource').some(r=>r.name.includes('/media/'))`))
+await ev(`window.captureChunks=[];window.captureRecorder=new MediaRecorder(document.querySelector('canvas').captureStream(24),{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:3500000});captureRecorder.ondataavailable=e=>captureChunks.push(e.data);captureRecorder.start();true`)
+for(let i=0;i<5;i++){await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:300+i*210,y:200+(i%2)*400});await wait(550);if(i===2)await ev(`document.querySelector('[aria-label="Next section"]').click()`)}
+await wait(1200)
+const recording=await ev(`new Promise(resolve=>{captureRecorder.onstop=()=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(new Blob(captureChunks,{type:'video/webm'}))};captureRecorder.stop()})`)
+await fs.writeFile('qa/phase1/homepage-motion.webm',Buffer.from(recording,'base64'));check('Actual WebGL motion recording saved',recording.length>10000)
+for(const route of ['about','education','skills','projects','experience','certifications','contact']){
+ await ev(`document.getElementById('${route}-portal').click()`);await wait(500);await ev(`document.querySelector('[class*="caption"] a').click()`);await until(`location.pathname==='/${route}'`);check('Destination '+route,await ev(`!!document.querySelector('main h1')`));await ev('history.back()');await until(`location.pathname==='/'&&!!document.getElementById('${route}-portal')`);await wait(500)
+}
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true});await wait(1200);await shot('mobile');check('Mobile no horizontal overflow',await ev('document.documentElement.scrollWidth<=innerWidth'))
+await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:310,y:400}]});await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:90,y:400}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(500);check('Touch gallery remains usable',await ev(`!!document.querySelector('[class*="caption"] a')`))
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await wait(600);const reduced1=(await send('Page.captureScreenshot',{format:'png'})).data;await wait(700);const reduced2=(await send('Page.captureScreenshot',{format:'png'})).data;check('Reduced motion freezes scene',reduced1===reduced2)
+await ev(`document.getElementById('contact-portal').focus()`);await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await wait(300);await ev(`document.querySelector('[class*="caption"] a')?.click()`);await until(`location.pathname==='/contact'`);check('Keyboard and reduced motion navigation',true)
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith('webgl')?null:get.call(this,type,...args)}`});await go();await wait(500);check('WebGL fallback provides all seven links',await ev(`document.querySelectorAll('[aria-label="Professional sections"] a').length===7`));await shot('fallback')
+check('No JavaScript exceptions',errors.length===0,errors);await fs.writeFile('qa/phase1/results.json',JSON.stringify({results,errors},null,2));ws.close();if(results.some(r=>!r.pass))process.exitCode=1

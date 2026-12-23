@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises'
+const assets=[['bengaluru-road-safety-intelligence','Reports/Road-Safety-Overview.png','road-safety.png'],['aws-cloud-devops-learning-platform','docs/screenshots/landing-desktop.png','openaws.png'],['AI-IMAGE-ENHANCER-PROJECT','SCREENSHOTS/main-Interface.png','image-enhancer.png']]
+await fs.mkdir('public/media',{recursive:true})
+for(const [repo,path,file] of assets){let saved=false;for(const branch of ['main','master']){const url=`https://raw.githubusercontent.com/anshumanray111-oss/${repo}/${branch}/${path}`;try{const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)continue;const data=Buffer.from(await r.arrayBuffer());if(data.subarray(1,4).toString()!=='PNG')throw new Error('Not a PNG image');await fs.writeFile('public/media/'+file,data);console.log(JSON.stringify({file,url,bytes:data.length}));saved=true;break}catch(e){console.log(file,e.message)}}if(!saved)console.log('MISSING',repo,path)}

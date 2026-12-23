@@ -1,0 +1,17 @@
+:root {
+  --color-void: #080d18;
+  --color-surface: #152231;
+  --color-text: #f0f4fa;
+  --color-muted: #a9b8ca;
+  --color-ember: #ff7448;
+  --color-cyan: #70e4ec;
+  --color-violet: #ae9cff;
+  --material-glass: linear-gradient(135deg, #b4e9ff19, #121d3299);
+  --material-edge: #a9deed55;
+  --light-ember: 0 0 80px #ff62382b;
+  --font-display: 'Arial', sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-label: 'Consolas', monospace;
+  --radius-panel: 18px;
+  --space-unit: 8px;
+}
