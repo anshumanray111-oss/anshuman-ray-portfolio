@@ -12,17 +12,13 @@ These captures show the actual portfolio. Visit the live site to see the opening
 
 ![Desktop homepage with Anshuman Ray's portrait, professional headline, and navigation](docs/screenshots/home-desktop.png)
 
-**Selected work**
+**Comic opening and monitor**
 
-![Selected work section featuring the Bengaluru Road Safety Intelligence and OpenAWS projects](docs/screenshots/selected-work.png)
+![Comic opening with headphones and a glowing monitor](docs/screenshots/monitor-intro.jpg)
 
-**Contact panel**
+**ANSHVISION title reveal**
 
-![Hire Me contact panel with Fiverr, email, and LinkedIn options](docs/screenshots/contact-panel.png)
-
-**Mobile homepage**
-
-<img src="docs/screenshots/home-mobile.png" alt="Mobile homepage with portrait, professional headline, and navigation" width="390">
+![Close view of the metallic ANSHVISION title reveal](docs/screenshots/anshvision-title.jpg)
 
 ## Explore
 
