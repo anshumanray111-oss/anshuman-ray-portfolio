@@ -4,6 +4,26 @@
 
 A cinematic portfolio for my work as an **Independent Developer & Data Analyst**. It presents my Python development, data analytics, and automation work alongside my experience, skills, certifications, and contact details. **My Universe** is a separate creative experience.
 
+## Screenshots
+
+These captures show the actual portfolio. Visit the live site to see the opening animation and interactions.
+
+**Homepage**
+
+![Desktop homepage with Anshuman Ray's portrait, professional headline, and navigation](docs/screenshots/home-desktop.png)
+
+**Selected work**
+
+![Selected work section featuring the Bengaluru Road Safety Intelligence and OpenAWS projects](docs/screenshots/selected-work.png)
+
+**Contact panel**
+
+![Hire Me contact panel with Fiverr, email, and LinkedIn options](docs/screenshots/contact-panel.png)
+
+**Mobile homepage**
+
+<img src="docs/screenshots/home-mobile.png" alt="Mobile homepage with portrait, professional headline, and navigation" width="390">
+
 ## Explore
 
 - [Selected projects](https://anshumanray111-oss.github.io/anshuman-ray-portfolio/projects/), including the [live OpenAWS Study Hub](https://anshumanray111-oss.github.io/aws-cloud-devops-learning-platform/Study-Hub.html)
