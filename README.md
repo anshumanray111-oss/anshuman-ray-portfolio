@@ -16,9 +16,13 @@ These captures show the actual portfolio. Visit the live site to see the opening
 
 ![Comic opening with headphones and a glowing monitor](docs/screenshots/monitor-intro.jpg)
 
-**ANSHVISION title reveal**
+**Artwork inside the VISION letters**
 
-![Close view of the metallic ANSHVISION title reveal](docs/screenshots/anshvision-title.jpg)
+![Close view of comic artwork inside the metallic VISION letters](docs/screenshots/anshvision-title.jpg)
+
+**Let's Work Together**
+
+![Hire Me contact panel with Fiverr, email, and LinkedIn options](docs/screenshots/contact-panel.png)
 
 ## Explore
 
