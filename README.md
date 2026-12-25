@@ -16,9 +16,9 @@ These captures show the actual portfolio. Visit the live site to see the opening
 
 ![Comic opening with headphones and a glowing monitor](docs/screenshots/monitor-intro.jpg)
 
-**Artwork inside the VISION letters**
+**Inside the ANSHVISION letters**
 
-![Close view of comic artwork inside the metallic VISION letters](docs/screenshots/anshvision-title.jpg)
+![Partial NSH and VIS lettering showing projects and intro artwork inside the metallic letter surfaces](docs/screenshots/letter-artwork-detail.jpg)
 
 **Let's Work Together**
 
